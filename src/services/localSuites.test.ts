@@ -21,8 +21,10 @@ describe("newLocalSuite", () => {
     // The scaffold is structurally sound except the empty prompt, which the
     // schema rejects (content must be non-empty). So it's not runnable until
     // the author fills in a message.
+    // zod 4 reworded the min-length message (was "String must contain at
+    // least 1 character(s)" in zod 3); assert against the current wording.
     expect(validation.structural).toEqual([
-      "cases.0.messages.0.content: String must contain at least 1 character(s)"
+      "cases.0.messages.0.content: Too small: expected string to have >=1 characters"
     ]);
     expect(validation.runnable).toBe(false);
     expect(local.dirty).toBe(true);
