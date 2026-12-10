@@ -67,7 +67,7 @@ const multiTurnSuiteSchema = suiteMetadataSchema.extend({
 });
 const agentToolResponseSchema = z.object({
   content: z.array(z.object({ type: z.literal("text"), text: z.string().min(1) })).min(1),
-  structuredContent: z.record(z.unknown()).optional(),
+  structuredContent: z.record(z.string(), z.unknown()).optional(),
   isError: z.boolean().optional()
 });
 const agentCriterionSchema = z.object({ id: z.string().min(1), label: z.string().min(1), anyOf: z.array(z.string().min(1)).min(1) });
